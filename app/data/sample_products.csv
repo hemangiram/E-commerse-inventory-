@@ -1,0 +1,11 @@
+sku,name,category,price,stock_quantity
+PROD-001,Wireless Ergonomic Mouse,Electronics,29.99,150
+PROD-002,Mechanical Gaming Keyboard,Electronics,89.50,45
+PROD-003,USB-C Docking Station,Electronics,119.00,20
+PROD-004,Stainless Steel Water Bottle,Lifestyle,18.75,200
+PROD-005,Noise Cancelling Headphones,Electronics,199.99,15
+PROD-006,Organic Cotton T-Shirt,Apparel,24.99,85
+PROD-007,Desk LED Lamp,Home & Office,34.50,60
+PROD-008,INVALID_PRICE_ITEM,Electronics,-10.00,50
+PROD-009,MISSING_STOCK_ITEM,Apparel,15.00,
+PROD-010,Standing Desk Mat,Home & Office,49.99,30
