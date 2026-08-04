@@ -20,7 +20,7 @@ def create_order(
 
     Steps:
     1. Validate products
-    2. Validate stock
+    2. Validate stocks
     3. Calculate price
     4. Apply discount
     5. Create order
@@ -33,6 +33,7 @@ def create_order(
             db,
             order_data
         )
+
         print(products, "&&")
 
         # Step 2: Validate stock
