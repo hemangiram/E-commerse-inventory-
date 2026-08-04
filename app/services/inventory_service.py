@@ -24,10 +24,12 @@ def create_product(db: Session, product_in: ProductCreate):
     price=product_in.price,
     stock_quantity=product_in.stock_quantity,
 )
+    
     # 3. Save (Add to session)
     db.add(db_product)
     
     try:
+        
         # 4. Commit transaction to database
         db.commit()
     except Exception as e:
