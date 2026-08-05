@@ -14,6 +14,7 @@ from app.services.auth_service import (
 )
 
 from app.models.user import User
+from fastapi.security import OAuth2PasswordRequestForm
 
 
 
@@ -33,7 +34,6 @@ def register(
     user_data:UserCreate,
     db:Session = Depends(get_db),
 ):
-
     """
     Register a new user
     """
@@ -45,15 +45,16 @@ def register(
 
 
 
-@router.post("/login",)
+@router.post("/login")
 def login(
-    login_data: UserLogin,
-    db:Session = Depends(get_db),
+    form_data: OAuth2PasswordRequestForm = Depends(),
+    db: Session = Depends(get_db),
 ):
-    """
-    Authenticate user and return JWT token.
-    """
 
+    login_data = UserLogin(
+        email=form_data.username,
+        password=form_data.password
+    )
     return login_user(
         db=db,
         login_data=login_data,

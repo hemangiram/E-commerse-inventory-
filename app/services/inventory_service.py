@@ -137,6 +137,7 @@ def delete_product(db: Session, sku: str):
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Product with SKU '{sku}' not possible"
         )
+    
     # Delete product
     db.delete(product)
 
@@ -147,3 +148,17 @@ def delete_product(db: Session, sku: str):
     return {
         "message": "Product deleted successfully"
     }
+
+
+
+
+def get_inventory(db: Session):
+    products = db.query(Product).all()
+
+    return {
+        "count": len(products),
+        "products": products
+    }
+
+
+

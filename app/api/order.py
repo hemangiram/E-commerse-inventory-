@@ -13,8 +13,8 @@ from app.services.order_service import (
 )
 from app.services.email_service import send_order_email, send_order_cancel_email
 from fastapi import BackgroundTasks
-
-
+from app.core.security import get_current_user
+from app.models.user import User
 
 
 router = APIRouter(
@@ -23,7 +23,6 @@ router = APIRouter(
 )
 
 
-# POST /api/orders
 # Create New Order
 @router.post(
     "",
@@ -33,11 +32,19 @@ router = APIRouter(
 def place_order(
     order_data: OrderCreate,
     backgroundtask:BackgroundTasks,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
+    import inspect
+
+    print(create_order)
+    print(inspect.signature(create_order))
+    print(create_order.__module__)
+
     order = create_order(
-        db,
-        order_data
+        db=db,
+        order_data=order_data,
+        current_user=current_user,
     )
 
     backgroundtask.add_task(

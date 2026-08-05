@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Depends, APIRouter, status, Query
 from sqlalchemy.orm import Session
 from app.database.dependencies import get_db
-
+from app.models.product import Product
 from app.schemas.product import ProductCreate, ProductResponse, ProductUpdate
 
 from app.services.inventory_service import (
@@ -10,6 +10,7 @@ from app.services.inventory_service import (
     get_product_by_sku,
     update_product,
     delete_product,
+    get_inventory,
 )
 
 
@@ -91,5 +92,19 @@ def delete_existing_product(
         db=db,
         sku=sku,
     )
+
+
+
+@router.get("")
+def inventory(
+    db:Session = Depends(get_db)
+):
+    products = db.query(Product).all()
+
+    return {
+        "count": len(products),
+        "products": products
+    }
+
 
 

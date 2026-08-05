@@ -67,6 +67,7 @@ def register_user(
     return user
 
 
+
 def authenticate_user(
     db: Session,
     email: str,
@@ -75,7 +76,6 @@ def authenticate_user(
     """
     Verify user credentials.
     """
-
     user = (
         db.query(User)
         .filter(User.email == email)
@@ -85,13 +85,17 @@ def authenticate_user(
     if not user:
         return None
 
+    print(user,"**")
+
     if not verify_password(
         password,
         user.hashed_password,
     ):
+        print(verify_password,"&&")
         return None
 
     return user
+
 
 
 def login_user(
@@ -124,6 +128,8 @@ def login_user(
         "access_token": access_token,
         "token_type": "bearer",
     }
+
+
 
 
 def get_current_user(

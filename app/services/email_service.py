@@ -5,9 +5,9 @@ from app.models.order import OrderItem, Order
 
 
 conf = ConnectionConfig(
-    MAIL_USERNAME="your_mail@gmail.com",
+    MAIL_USERNAME="hemangiahir29@gmail.com",
     MAIL_PASSWORD="uydrqgfepmyakuen", #your app password
-    MAIL_FROM="your_mail@gmail.com",
+    MAIL_FROM="hemangiahir29@gmail.com",
     MAIL_SERVER="smtp.gmail.com",
     MAIL_PORT=587,
     MAIL_STARTTLS=True,

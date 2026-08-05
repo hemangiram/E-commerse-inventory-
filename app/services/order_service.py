@@ -1,9 +1,10 @@
-from fastapi import HTTPException
+from fastapi import HTTPException, Depends
 from sqlalchemy.orm import Session
 
 from app.models.product import Product
 from app.models.order import Order, OrderItem
 from app.schemas.order import OrderCreate
+from app.models.user import User
 
 
 DISCOUNT_LIMIT = 150
@@ -13,7 +14,8 @@ DISCOUNT_RATE = 0.10
 
 def create_order(
     db: Session,
-    order_data: OrderCreate
+    order_data: OrderCreate,
+    current_user:User
 ):
     """
     Create customer order.
