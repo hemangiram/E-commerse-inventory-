@@ -23,8 +23,7 @@ def create_product(db: Session, product_in: ProductCreate):
     category=product_in.category,
     price=product_in.price,
     stock_quantity=product_in.stock_quantity,
-)
-    
+)   
     # 3. Save (Add to session)
     db.add(db_product)
     
