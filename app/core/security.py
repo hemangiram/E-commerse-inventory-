@@ -1,5 +1,5 @@
 from datetime import datetime, timedelta, timezone
-from fastapi import Depends, HTTPException
+from fastapi import Depends, HTTPException, status
 from typing import Any
 from jose import JWTError, jwt
 from passlib.context import CryptContext
@@ -153,3 +153,18 @@ def get_current_user(
             )
 
     return user
+
+
+
+
+#role checker dependency
+
+def required_role(role:str):
+    def role_checker(current_user:User = Depends(get_current_user)):
+        if current_user.role != role:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Permission denied...."
+            )
+        return current_user
+    return role_checker

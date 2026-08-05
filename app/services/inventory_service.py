@@ -29,7 +29,6 @@ def create_product(db: Session, product_in: ProductCreate):
     db.add(db_product)
     
     try:
-        
         # 4. Commit transaction to database
         db.commit()
     except Exception as e:
@@ -137,7 +136,6 @@ def delete_product(db: Session, sku: str):
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Product with SKU '{sku}' not possible"
         )
-    
     # Delete product
     db.delete(product)
 
@@ -159,6 +157,10 @@ def get_inventory(db: Session):
         "count": len(products),
         "products": products
     }
+
+
+
+
 
 
 

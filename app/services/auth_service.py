@@ -58,7 +58,9 @@ def register_user(
         hashed_password=hash_password(
             user_data.password
         ),
+        role=user_data.role
     )
+    print(user.role,"########################################")
 
     db.add(user)
     db.commit()
@@ -121,6 +123,7 @@ def login_user(
     access_token = create_access_token(
         data={
             "sub": user.email,
+            "role":user.role
         }
     )
 
