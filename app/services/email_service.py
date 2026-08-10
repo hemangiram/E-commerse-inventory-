@@ -16,9 +16,7 @@ conf = ConnectionConfig(
 
 # order create send email
 async def send_order_email(customer_email: str, order):
-
     product_details = ""
-    
     for item in order.items:
         product_details += (
             f"Product: {item.product.name}\n"
@@ -26,7 +24,6 @@ async def send_order_email(customer_email: str, order):
             f"Quantity: {item.quantity}\n"
             f"Price: ₹{item.price}\n\n"
         )
-
     body = f"""
 Hello {order.customer_name},
 

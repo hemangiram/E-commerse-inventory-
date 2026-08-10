@@ -5,6 +5,8 @@ from app.models.product import Product
 from app.models.order import Order, OrderItem
 from app.schemas.order import OrderCreate
 from app.models.user import User
+from app.task.email_task import send_welcome_email
+
 
 
 DISCOUNT_LIMIT = 150
@@ -19,7 +21,6 @@ def create_order(
 ):
     """
     Create customer order.
-
     Steps:
     1. Validate products
     2. Validate stocks
@@ -35,7 +36,6 @@ def create_order(
             db,
             order_data
         )
-
         print(products, "&&")
 
         # Step 2: Validate stock
@@ -53,8 +53,9 @@ def create_order(
         discount = calculate_discount(
             subtotal
         )
-        final_total = subtotal - discount
 
+        final_total = subtotal - discount
+        
         # Step 5: Create order
         order = Order(
             customer_name=order_data.customer_name,
@@ -71,7 +72,6 @@ def create_order(
             discount=discount,
             final_total=final_total
         )
-
         db.add(order)
         db.flush()
 
@@ -84,13 +84,18 @@ def create_order(
                 price=product.price
             )
 
-            db.add(order_item)
-
-            # reduce inventory
-            product.stock_quantity -= item.quantity
+        db.add(order_item)
+        # reduce inventory
+        product.stock_quantity -= item.quantity
 
         db.commit()
-        db.refresh(order)
+
+        db.refresh(order_item)
+        send_welcome_email.apply_async(
+           args=[10],
+           countdown=300
+           )
+        print(send_welcome_email,"&&")
 
         return order
 
@@ -130,7 +135,7 @@ def get_products(
 # Validation stock
 def validate_stock(
     products,
-    order_data
+    order_data,
 ):
     for product, item in products:
         if product.stock_quantity < item.quantity:
@@ -149,12 +154,10 @@ def validate_stock(
 def calculate_subtotal(products):
     subtotal = 0
     for product, item in products:
-
         subtotal += (
             product.price *
             item.quantity
         )
-
     return subtotal
 
 
@@ -197,16 +200,12 @@ def cancel_order(
             status_code=404,
             detail="Order not found"
         )
-
-
     # 2. Check status
     if order.status == "CANCELLED":
         raise HTTPException(
             status_code=400,
             detail="Order already cancelled"
         )
-
-
     # 3. Restore stock
     for item in order.items:
         product = (
@@ -219,14 +218,14 @@ def cancel_order(
         if product:
             product.stock_quantity += item.quantity
 
-
-
     # 4. Update order status
     order.status = "CANCELLED"
-
 
     # 5. Save
     db.commit()
     db.refresh(order)
+    # send_order_email.delay(order_id)
+    # print("send order cancel:", send_order_email)
+
  
     return order

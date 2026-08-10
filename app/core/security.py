@@ -7,6 +7,9 @@ from sqlalchemy.orm import Session
 from app.models.user import User
 from app.database.dependencies import get_db
 from fastapi.security import OAuth2PasswordBearer
+from jose import JWTError, ExpiredSignatureError
+
+
 
 
 pwd_context = CryptContext(
@@ -19,7 +22,7 @@ SECRET_KEY = "secret-key"
 
 ALGORITHM = "HS256"
 
-ACCESS_TOKEN_EXPIRE_MINUTES = 30
+ACCESS_TOKEN_EXPIRE_MINUTES = 120
 
 
 
@@ -119,6 +122,7 @@ def decode_access_token(token: str) -> dict[str, Any]:
         token,
         SECRET_KEY,
         algorithms=[ALGORITHM],
+        options={"verify_exp": False}
     )
     return payload
 
@@ -129,31 +133,54 @@ oauth2_scheme = OAuth2PasswordBearer(
 )
 
 
+
+
 def get_current_user(
-        token: str = Depends(oauth2_scheme),
-        db: Session = Depends(get_db),
+    token: str = Depends(oauth2_scheme),
+    db: Session = Depends(get_db),
 ):
-    payload = jwt.decode(
-        token,
-        SECRET_KEY,
-        algorithms=[ALGORITHM]
-    )
+    try:
+        payload = jwt.decode(
+            token,
+            SECRET_KEY,
+            algorithms=[ALGORITHM],
+        )
 
-    email = payload.get("sub")
+        email = payload.get("sub")
 
-    user = (
-        db.query(User)
-        .filter(User.email == email)
-        .first()
-    )
-    if user is None:
-        raise  HTTPException(
-            status_code=401,
-            detail ="Invalid token",
+        if email is None:
+            raise HTTPException(
+                status_code=401,
+                detail="Invalid token",
             )
 
-    return user
+        print("####", email)
 
+        user = (
+            db.query(User)
+            .filter(User.email == email)
+            .first()
+        )
+
+        if user is None:
+            raise HTTPException(
+                status_code=401,
+                detail="User not found",
+            )
+
+        return user
+
+    except ExpiredSignatureError:
+        raise HTTPException(
+            status_code=401,
+            detail="Token has expired",
+        )
+
+    except JWTError:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid token",
+        )
 
 
 
