@@ -9,8 +9,10 @@ celery = Celery(
 )
 
 
-
 celery.conf.timezone = "Asia/Kolkata"
+celery.conf.enable_utc = True
+
+
 
 celery.conf.beat_schedule = {
     "check-orders-every-minute": {

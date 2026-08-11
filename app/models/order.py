@@ -1,8 +1,9 @@
-from sqlalchemy import Column, Integer, String, Float, ForeignKey
+from sqlalchemy import Column, Integer, String, Float, ForeignKey, DateTime, Boolean
 from sqlalchemy.orm import relationship
 
 from app.database.database import Base
 from app.models.product import Product
+from datetime import datetime, timedelta, timezone
 
 
 
@@ -25,6 +26,18 @@ class Order(Base):
     subtotal = Column(Float, nullable=False)
     discount = Column(Float, default=0.0)
     final_total = Column(Float, nullable=False)
+
+    created_at =  Column(
+        DateTime(timezone=True), 
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False        
+    )
+
+    email_sent = Column(
+        Boolean,
+        default=False,
+        nullable=False
+    )
 
     items = relationship(
         "OrderItem",

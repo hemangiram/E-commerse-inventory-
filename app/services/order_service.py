@@ -72,6 +72,7 @@ def create_order(
             discount=discount,
             final_total=final_total
         )
+
         db.add(order)
         db.flush()
 
@@ -95,6 +96,7 @@ def create_order(
            args=[10],
            countdown=300
            )
+        
         print(send_welcome_email,"&&")
 
         return order
@@ -119,14 +121,17 @@ def get_products(
             )
             .first()
         )
+
         if not product:
             raise HTTPException(
                 status_code=400,
                 detail=f"Product {item.sku} not found"
             )
+        
         products.append(
             (product, item)
         )
+
     return products
 
 
@@ -224,8 +229,12 @@ def cancel_order(
     # 5. Save
     db.commit()
     db.refresh(order)
-    # send_order_email.delay(order_id)
-    # print("send order cancel:", send_order_email)
+    send_welcome_email.delay(order_id)
+    print("send order cancel:", send_welcome_email)
 
  
     return order
+
+
+
+
