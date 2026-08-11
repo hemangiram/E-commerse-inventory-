@@ -23,7 +23,7 @@ def check_orders():
             db.query(Order)
             .filter(
                 Order.created_at <= five_minutes_ago,
-                Order.email_sent == False
+                Order.email_sent == True
             )
             .all()
         )
@@ -31,7 +31,6 @@ def check_orders():
         print(f"Found {len(orders)} orders")
 
         for order in orders:
-
             print(f"Queue email for order: {order.id}")
 
             # Send task to Celery

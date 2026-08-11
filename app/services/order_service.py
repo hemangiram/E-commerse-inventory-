@@ -94,7 +94,7 @@ def create_order(
         db.refresh(order_item)
         send_welcome_email.apply_async(
            args=[10],
-           countdown=300
+           countdown= 60
            )
         
         print(send_welcome_email,"&&")
@@ -200,6 +200,7 @@ def cancel_order(
         .filter(Order.id == order_id)
         .first()
     )
+
     if not order:
         raise HTTPException(
             status_code=404,
