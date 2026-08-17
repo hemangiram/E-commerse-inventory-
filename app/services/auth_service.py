@@ -15,9 +15,11 @@ from app.schemas.user import (
     UserLogin,
 )
 
+
 oauth2_scheme = OAuth2PasswordBearer(
     tokenUrl="/api/auth/login"
 )
+
 
 
 def register_user(
@@ -60,13 +62,16 @@ def register_user(
         ),
         role=user_data.role
     )
-    print(user.role,"########################################")
+    print(user.role,"##############")
 
     db.add(user)
     db.commit()
     db.refresh(user)
 
     return user
+
+
+
 
 
 
@@ -97,6 +102,7 @@ def authenticate_user(
         return None
 
     return user
+
 
 
 
