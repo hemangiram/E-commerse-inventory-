@@ -13,16 +13,16 @@ def check_orders():
     db = SessionLocal()
 
     try:
-        five_minutes_ago = (
+        before = (
             datetime.now(timezone.utc) - timedelta(minutes=5)
         )
 
-        print(f"Checking orders before: {five_minutes_ago}")
+        print(f"Checking orders before: {before}")
 
         orders = (
             db.query(Order)
             .filter(
-                Order.created_at <= five_minutes_ago,
+                Order.created_at <= before,
                 Order.email_sent == True
             )
             .all()
@@ -35,16 +35,6 @@ def check_orders():
 
             # Send task to Celery
             send_welcome_email.delay(order.id)
-
-            # Mark as sent/queued
-            order.email_sent = True
-
-        db.commit()
-
-    except Exception as e:
-
-        db.rollback()
-        print(f"Error: {e}")
 
     finally:
         db.close()

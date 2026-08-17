@@ -93,11 +93,11 @@ def create_order(
 
         db.refresh(order_item)
         send_welcome_email.apply_async(
-           args=[10],
-           countdown= 60
+           args=[order.id],
+           countdown= 60 * 2
            )
         
-        print(send_welcome_email,"&&")
+        print(send_welcome_email,order.id, "******************")
 
         return order
 
@@ -238,4 +238,12 @@ def cancel_order(
 
 
 
+
+def get_inventory(db: Session):
+    orders = db.query(Order).all()
+
+    return {
+        "count": len(orders),
+        "products": orders
+    }
 

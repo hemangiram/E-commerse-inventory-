@@ -15,7 +15,7 @@ from app.services.email_service import send_order_email, send_order_cancel_email
 from fastapi import BackgroundTasks
 from app.core.security import get_current_user
 from app.models.user import User
-
+from app.models.order import Order
 
 router = APIRouter(
     prefix="/api/orders",
@@ -102,3 +102,17 @@ def cancel_existing_order(
  
     return order
 
+
+
+
+@router.get("")
+def order_get(
+    db:Session = Depends(get_db),
+    current_user:User = Depends(get_current_user)
+):
+    orders = db.query(Order).all()
+
+    return {
+        "count": len(orders),
+        "products": orders
+    }
