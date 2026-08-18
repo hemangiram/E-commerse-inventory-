@@ -7,7 +7,7 @@ from app.models.order import OrderItem, Order
 conf = ConnectionConfig(
     MAIL_USERNAME="your_mail@gmail.com",
     MAIL_PASSWORD="your_app_password", #your app password
-    MAIL_FROM="your_main@gmail.com",
+    MAIL_FROM="your_mail@gmail.com",
     MAIL_SERVER="smtp.gmail.com",
     MAIL_PORT=587,
     MAIL_STARTTLS=True,
