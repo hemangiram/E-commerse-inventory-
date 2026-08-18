@@ -7,14 +7,13 @@ from app.task.email_task import send_welcome_email
 
 
 
-
 def check_orders():
 
     db = SessionLocal()
 
     try:
         before = (
-            datetime.now(timezone.utc) - timedelta(minutes=5)
+            datetime.now(timezone.utc) - timedelta(minutes=2)
         )
 
         print(f"Checking orders before: {before}")

@@ -5,26 +5,30 @@ from app.models.order import OrderItem, Order
 
 
 conf = ConnectionConfig(
-    MAIL_USERNAME="hemangiahir29@gmail.com",
-    MAIL_PASSWORD="uydrqgfepmyakuen", #your app password
-    MAIL_FROM="hemangiahir29@gmail.com",
+    MAIL_USERNAME="your_mail@gmail.com",
+    MAIL_PASSWORD="your_app_password", #your app password
+    MAIL_FROM="your_main@gmail.com",
     MAIL_SERVER="smtp.gmail.com",
     MAIL_PORT=587,
     MAIL_STARTTLS=True,
     MAIL_SSL_TLS=False,
 )
 
+
 # order create send email
 async def send_order_email(customer_email: str, order):
     product_details = ""
+
     for item in order.items:
-        product_details += (
+        product_details += (    
             f"Product: {item.product.name}\n"
             f"SKU: {item.sku}\n"
             f"Quantity: {item.quantity}\n"
             f"Price: ₹{item.price}\n\n"
         )
+
     body = f"""
+
 Hello {order.customer_name},
 
 Thank you for your order.

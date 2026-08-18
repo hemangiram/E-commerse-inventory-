@@ -1,29 +1,18 @@
+import os
 from celery import Celery
-from celery.schedules import crontab
 
-
-celery = Celery(
-    "worker",
-    broker="redis://localhost:6379/0",
-    backend="redis://localhost:6379/0",
+broker_url = os.getenv(
+    "CELERY_BROKER_URL",
+    "redis://localhost:6379/0"
 )
 
+result_backend = os.getenv(
+    "CELERY_RESULT_BACKEND",
+    "redis://localhost:6379/0"
+)
 
-celery.conf.timezone = "Asia/Kolkata"
-celery.conf.enable_utc = True
-
-
-
-celery.conf.beat_schedule = {
-    "check-orders-every-minute": {
-        "task": "app.task.scheduled_task.daily_email_task",
-        "schedule": 60.0,
-    },
-}
-
-
-
-
-
-
-
+celery = Celery(
+    "inventory",
+    broker=broker_url,
+    backend=result_backend,
+)
