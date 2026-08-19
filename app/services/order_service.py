@@ -5,7 +5,6 @@ from app.models.product import Product
 from app.models.order import Order, OrderItem
 from app.schemas.order import OrderCreate
 from app.models.user import User
-from app.task.email_task import send_welcome_email
 
 
 
@@ -92,12 +91,7 @@ def create_order(
         db.commit()
 
         db.refresh(order_item)
-        send_welcome_email.apply_async(
-           args=[order.id],
-           countdown= 60 * 2
-           )
         
-        print(send_welcome_email,order.id, "******************")
 
         return order
 
@@ -230,10 +224,7 @@ def cancel_order(
     # 5. Save
     db.commit()
     db.refresh(order)
-    send_welcome_email.delay(order_id)
-    print("send order cancel:", send_welcome_email)
-
- 
+  
     return order
 
 

@@ -16,3 +16,9 @@ celery = Celery(
     broker=broker_url,
     backend=result_backend,
 )
+
+
+celery.conf.imports = (
+    "app.task.order_task",
+
+)
