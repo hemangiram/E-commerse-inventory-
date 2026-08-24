@@ -7,9 +7,6 @@ from app.task.order_task import delete_order
 
 
 
-
-
-
 def cleanup_orders():
 
     db = SessionLocal()
@@ -20,7 +17,7 @@ def cleanup_orders():
             - timedelta(minutes=2)
         )
 
-        print(f"Checking orders older than: {cutoff_time}")
+        print(f"Checking orders older than 11 Am to data cleanup: {cutoff_time}")
 
         order = (
             db.query(Order)
@@ -32,6 +29,7 @@ def cleanup_orders():
         if not order:
             print("No old order found")
             return
+
 
         print(f"Queue delete task for order: {order.id}")
 

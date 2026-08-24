@@ -62,7 +62,7 @@ def register_user(
         ),
         role=user_data.role
     )
-    print(user.role,"##############")
+    print(user.role,"##")
 
     db.add(user)
     db.commit()
