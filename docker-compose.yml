@@ -19,7 +19,7 @@ services:
       - redis
 
     restart: unless-stopped
-
+    
     networks:
       - inventory_network
 
