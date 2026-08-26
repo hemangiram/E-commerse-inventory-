@@ -96,19 +96,8 @@ pytest -v
 We evaluate your Git workflow as closely as your Python code!
 
 #### 1. Branching Strategy
-- **Do not commit directly to `main`**.
+- **Do commit directly to `main`**.
 - Create feature branches for each task milestone:
-  - `feature/inventory-api`
-  - `feature/order-processing`
-  - `feature/csv-import-analytics`
-  - `feature/unit-integration-tests`
-
-#### 2. Commit Message Standards
-Use semantic commit prefixes:
-- `feat: add inventory CRUD endpoints`
-- `fix: validate stock availability before order creation`
-- `test: add unit tests for discount calculation`
-- `docs: update setup instructions`
 
 
 

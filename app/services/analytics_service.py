@@ -4,6 +4,8 @@ from sqlalchemy.orm import Session
 
 
 
+
+
 def inventory_summary(db):
     # Total inventory value
     total_inventory_value =(
