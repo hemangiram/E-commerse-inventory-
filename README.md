@@ -97,7 +97,6 @@ We evaluate your Git workflow as closely as your Python code!
 
 #### 1. Branching Strategy
 - **Do commit directly to `main`**.
-- Create feature branches for each task milestone:
 
 
 
